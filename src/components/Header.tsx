@@ -129,7 +129,7 @@ interface _ClearDataConfirmModalProps {
 }
 
 /** Confirmation modal dialog protecting against accidental deletion of active curve data. */
-const _ClearDataConfirmModal: React.FC<_ClearDataConfirmModalProps> = ({
+const ClearDataConfirmModal: React.FC<_ClearDataConfirmModalProps> = ({
   onCancel,
   onConfirmClear,
 }): React.ReactElement => {
@@ -455,7 +455,7 @@ export const Header: React.FC<HeaderProps> = ({
 
       {isClearConfirmOpen &&
         createPortal(
-          <_ClearDataConfirmModal
+          <ClearDataConfirmModal
             onCancel={handleCloseClearConfirm}
             onConfirmClear={(): void => {
               handleClearData();

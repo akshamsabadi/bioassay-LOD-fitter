@@ -414,7 +414,7 @@ interface _SerialDilutionModalProps {
 /**
  * Modal dialog allowing users to auto-generate a geometric serial dilution or multiplication series.
  */
-const _SerialDilutionModal: React.FC<_SerialDilutionModalProps> = ({
+const SerialDilutionModal: React.FC<_SerialDilutionModalProps> = ({
   dilutionStartConc,
   setDilutionStartConc,
   dilutionFactor,
@@ -1762,7 +1762,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* SERIAL DILUTION GENERATOR MODAL (Portaled to document.body — UI-01) */}
       {isDilutionModalOpen &&
         createPortal(
-          <_SerialDilutionModal
+          <SerialDilutionModal
             dilutionStartConc={dilutionStartConc}
             setDilutionStartConc={(val: string): void => {
               setDilutionStartConc(val);

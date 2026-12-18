@@ -162,7 +162,7 @@ function _testGetScientificParts(): void {
   assert.doesNotThrow(() => getScientificParts(0.05, 999));
 
   // FMT-07: Direct mantissaPart usage avoids double-rounding at high precision
-  const highPrecVal = 1.2345678901234567e-5;
+  const highPrecVal = Number("1.2345678901234567e-5");
   const expectedHighPrecMantissa = highPrecVal.toExponential(16).split("e")[0];
   assert.equal(getScientificParts(highPrecVal, 16).mantissa, expectedHighPrecMantissa);
 

@@ -154,7 +154,7 @@ const _AUX_METADATA_COL_HEADER_REGEX =
   /^(?:well|plate|row|col(?:umn)?|rep(?:licate)?(?:[\s_-]*(?:id|no|num|number|#))?|notes?|comments?|date|time|units?)$/i;
 
 const _WIDE_BRACKET_REP_REGEX =
-  /^(.+?)\s*[\(\[]\s*(?:rep(?:licate)?|r)[\s_#-]*\d+\s*[\)\]]$/i;
+  /^(.+?)\s*[([]\s*(?:rep(?:licate)?|r)[\s_#-]*\d+\s*[)\]]$/i;
 const _WIDE_SUFFIX_REP_REGEX =
   /^(.+?)[\s_-]+(?:rep(?:licate)?|r)[\s_#-]*\d+$/i;
 const _WIDE_NUMERIC_SUFFIX_REGEX = /^(.+?)[\s_-]+#?\d+$/;

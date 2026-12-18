@@ -559,7 +559,7 @@ interface ThresholdLabelProps extends ViewBoxProps {
  * Renders the right-margin $L_C$ label beside the critical decision limit line,
  * flipping above the line on decreasing (competitive) assays to prevent collision with $L_D$.
  */
-const _CustomLcLabel = ({
+const CustomLcLabel = ({
   viewBox,
   isDecreasing = false,
   ownValue,
@@ -610,7 +610,7 @@ const _CustomLcLabel = ({
  * Renders the right-margin $L_D$ label beside the detection limit signal line,
  * flipping below the line on decreasing (competitive) assays to prevent collision with $L_C$.
  */
-const _CustomLdLabel = ({
+const CustomLdLabel = ({
   viewBox,
   isDecreasing = false,
   ownValue,
@@ -674,7 +674,7 @@ interface LodLabelProps {
  * Renders the rounded pill badge at the top of a vertical LOD reference line,
  * clamped inside the live `usePlotArea()` horizontal bounds.
  */
-const _CustomLodLabel = ({
+const CustomLodLabel = ({
   viewBox,
   labelText = "LOD",
   color = "var(--yellow)",
@@ -2898,7 +2898,7 @@ export const ChartCard: React.FC<ChartCardProps> = ({
                         y={activeSeries.results.lc}
                         stroke="none"
                         label={
-                          <_CustomLcLabel
+                          <CustomLcLabel
                             isDecreasing={activeSeries.results.isDecreasing}
                             ownValue={activeSeries.results.lc}
                             otherValue={activeSeries.results.ld}
@@ -2946,7 +2946,7 @@ export const ChartCard: React.FC<ChartCardProps> = ({
                         y={activeSeries.results.ld}
                         stroke="none"
                         label={
-                          <_CustomLdLabel
+                          <CustomLdLabel
                             isDecreasing={activeSeries.results.isDecreasing}
                             ownValue={activeSeries.results.ld}
                             otherValue={activeSeries.results.lc}
@@ -3065,7 +3065,7 @@ export const ChartCard: React.FC<ChartCardProps> = ({
                       zIndex={_LOD_LABEL_Z_INDEX}
                       stroke="none"
                       label={
-                        <_CustomLodLabel
+                        <CustomLodLabel
                           labelText={isMulti ? `LOD (${s.name})` : "LOD"}
                           color={lodColor}
                           offsetY={offsetY}
