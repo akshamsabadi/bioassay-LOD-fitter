@@ -773,7 +773,7 @@ const _CustomLodLineShape = ({
   strokeDasharray,
   strokeOpacity,
   offsetY = 0,
-}: LodLineShapeProps): React.ReactElement => {
+}: LodLineShapeProps): React.ReactElement<SVGElement> => {
   if (typeof x1 !== "number" || typeof y1 !== "number" || typeof y2 !== "number") {
     return <line stroke="none" />;
   }
@@ -2391,7 +2391,7 @@ export const ChartCard: React.FC<ChartCardProps> = ({
     const isMulti = curveSeriesList.length > 1;
     const map = new Map<
       string,
-      (lineProps: Omit<LodLineShapeProps, "offsetY">) => React.ReactElement
+      (lineProps: Omit<LodLineShapeProps, "offsetY">) => React.ReactElement<SVGElement>
     >();
     for (const s of curveSeriesList) {
       const offsetY = isMulti ? (lodTierMap.get(s.id) ?? 0) : 0;
