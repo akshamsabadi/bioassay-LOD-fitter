@@ -2,18 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'sha256-TpDtbWnmwJjAGCb52qJmc5GWxV4DTYrHc+27/Guyz5M='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';"
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>Bioassay LOD Fitter · Sigmoidal Curve Fitting & Limit of Detection</title>
     <meta name="description" content="Rigorous bioassay curve fitting (Linear, Langmuir, 4PL, 5PL) and Currie/Holstein Limit of Detection (LOD) statistical analysis with interactive broken-axis visualization." />
     <meta property="og:title" content="Bioassay LOD Fitter" />
     <meta property="og:description" content="Sigmoidal curve fitting & Currie/Holstein Limit of Detection (LOD) analysis for biological and chemical assays." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://akshamsabadi.github.io/bioassay-LOD-fitter/" />
-    <meta name="theme-color" content="#0f1117" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#f8fafc" />
+    <script>(function(){var t="light";try{var p=localStorage.getItem("bioassay-lod-fitter:theme");var f=localStorage.getItem("app-theme");if(p==="dark"||p==="light"){t=p;}else if(f==="dark"||f==="light"){t=f;}}catch(_e){}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content",t==="dark"?"#0f1117":"#f8fafc");}})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>

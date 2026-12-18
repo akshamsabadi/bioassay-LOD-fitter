@@ -1,18 +1,19 @@
 /**
  * Automated unit test runner for Bioassay-LOD-Fitter.
- * Discovers all `*.test.ts` files under `src/`, bundles each suite with esbuild,
- * and executes it in an isolated Node process.
+ * Discovers all `*.test.ts` files under `src/`, bundles each suite with esbuild
+ * into the OS temporary directory, and executes it in an isolated Node process.
  */
 import esbuild from "esbuild";
-import { execSync } from "child_process";
-import fs from "fs";
-import path from "path";
-import { fileURLToPath } from "url";
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const _CURRENT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const _ROOT_DIR = path.join(_CURRENT_DIR, "..");
 const _SRC_DIR = path.join(_ROOT_DIR, "src");
-const _TEMP_BUNDLE_FILENAME = `.tmp_test_${process.pid}.mjs`;
+const _TEMP_BUNDLE_FILENAME = `bioassay-lod-fitter-test-${process.pid}-${Date.now()}.mjs`;
 const _TEST_FILE_SUFFIX = ".test.ts";
 
 /**
@@ -40,7 +41,15 @@ function _discoverTestFiles(directory) {
  */
 function _runAllTestSuites() {
   const testFiles = _discoverTestFiles(_SRC_DIR);
-  const tempBundlePath = path.join(_ROOT_DIR, _TEMP_BUNDLE_FILENAME);
+  if (testFiles.length === 0) {
+    console.error(
+      `Error: No test suites matching "*${_TEST_FILE_SUFFIX}" were discovered under ${_SRC_DIR}.`
+    );
+    process.exitCode = 1;
+    return;
+  }
+
+  const tempBundlePath = path.join(os.tmpdir(), _TEMP_BUNDLE_FILENAME);
 
   for (const relativePath of testFiles) {
     const fullPath = path.join(_ROOT_DIR, relativePath);
@@ -54,11 +63,9 @@ function _runAllTestSuites() {
         format: "esm",
       });
 
-      execSync(`node "${tempBundlePath}"`, { stdio: "inherit" });
+      execFileSync(process.execPath, [tempBundlePath], { stdio: "inherit" });
     } finally {
-      if (fs.existsSync(tempBundlePath)) {
-        fs.unlinkSync(tempBundlePath);
-      }
+      fs.rmSync(tempBundlePath, { force: true });
     }
   }
 

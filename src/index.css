@@ -9,8 +9,15 @@ body {
   min-height: 100vh;
 }
 
-button:focus, button:focus-visible {
+button:focus:not(:focus-visible) {
   outline: none;
+}
+
+:is(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--indigo, #818cf8);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.22);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--indigo, #818cf8) 25%, transparent);
 }
 
 svg:focus, svg:focus-visible {

@@ -1,5 +1,5 @@
 /** Current application semantic version string. */
-export const APP_VERSION = "0.9.0";
+export const APP_VERSION = "1.0.0";
 
 /**
  * Replicate coefficient of variation (CV%) warning threshold for blank controls.
@@ -19,6 +19,9 @@ export type FitModelName = "linear" | "langmuir" | "4pl" | "5pl";
 /** Curve-fitting selection mode, supporting explicit models or AICc-driven automatic selection. */
 export type FitMethod = FitModelName | "auto";
 
+/** Statistical weighting and variance-pooling strategy for calibration curve fitting and LOD estimation. */
+export type WeightingMode = "unweighted" | "heteroscedastic";
+
 /** Represents a single standard calibrator concentration row and its comma-separated signal replicates. */
 export interface StandardRow {
   id: string;
@@ -33,6 +36,7 @@ export interface AssaySeries {
   color: string;
   visible: boolean;
   fitMethod: FitMethod;
+  weightingMode?: WeightingMode;
   blankSignals: string;
   standardRows: StandardRow[];
 }
@@ -75,18 +79,18 @@ export const DEMO_PRESETS: readonly DemoPreset[] = [
         fitMethod: "auto",
         blankSignals: "0.07, 0.13, 0.08",
         standardRows: [
-          { id: "1", conc: "0.001", signals: "0.08, 0.09, 0.08" },
-          { id: "2", conc: "0.003", signals: "0.11, 0.12, 0.11" },
-          { id: "3", conc: "0.01", signals: "0.17, 0.19, 0.16" },
-          { id: "4", conc: "0.03", signals: "0.29, 0.33, 0.28" },
-          { id: "5", conc: "0.1", signals: "0.62, 0.68, 0.58" },
-          { id: "6", conc: "0.3", signals: "1.25, 1.38, 1.18" },
-          { id: "7", conc: "1", signals: "2.55, 2.75, 2.45" },
-          { id: "8", conc: "3", signals: "3.75, 3.95, 3.65" },
-          { id: "9", conc: "10", signals: "4.48, 4.68, 4.38" },
-          { id: "10", conc: "30", signals: "4.82, 4.96, 4.74" },
-          { id: "11", conc: "100", signals: "4.91, 5.03, 4.85" },
-          { id: "12", conc: "300", signals: "4.95, 5.05, 4.89" },
+          { id: "p0-1", conc: "0.001", signals: "0.08, 0.09, 0.08" },
+          { id: "p0-2", conc: "0.003", signals: "0.11, 0.12, 0.11" },
+          { id: "p0-3", conc: "0.01", signals: "0.17, 0.19, 0.16" },
+          { id: "p0-4", conc: "0.03", signals: "0.29, 0.33, 0.28" },
+          { id: "p0-5", conc: "0.1", signals: "0.62, 0.68, 0.58" },
+          { id: "p0-6", conc: "0.3", signals: "1.25, 1.38, 1.18" },
+          { id: "p0-7", conc: "1", signals: "2.55, 2.75, 2.45" },
+          { id: "p0-8", conc: "3", signals: "3.75, 3.95, 3.65" },
+          { id: "p0-9", conc: "10", signals: "4.48, 4.68, 4.38" },
+          { id: "p0-10", conc: "30", signals: "4.82, 4.96, 4.74" },
+          { id: "p0-11", conc: "100", signals: "4.91, 5.03, 4.85" },
+          { id: "p0-12", conc: "300", signals: "4.95, 5.05, 4.89" },
         ]
       }
     ]
@@ -190,12 +194,12 @@ export const DEMO_PRESETS: readonly DemoPreset[] = [
         fitMethod: "auto",
         blankSignals: "0.05, 0.06, 0.04",
         standardRows: [
-          { id: "1", conc: "0.1", signals: "0.12, 0.14, 0.13" },
-          { id: "2", conc: "0.2", signals: "0.23, 0.25, 0.22" },
-          { id: "3", conc: "0.5", signals: "0.51, 0.55, 0.53" },
-          { id: "4", conc: "1.0", signals: "1.02, 1.08, 1.04" },
-          { id: "5", conc: "2.0", signals: "1.98, 2.05, 2.01" },
-          { id: "6", conc: "5.0", signals: "4.85, 5.12, 4.98" },
+          { id: "p2-1", conc: "0.1", signals: "0.12, 0.14, 0.13" },
+          { id: "p2-2", conc: "0.2", signals: "0.23, 0.25, 0.22" },
+          { id: "p2-3", conc: "0.5", signals: "0.51, 0.55, 0.53" },
+          { id: "p2-4", conc: "1.0", signals: "1.02, 1.08, 1.04" },
+          { id: "p2-5", conc: "2.0", signals: "1.98, 2.05, 2.01" },
+          { id: "p2-6", conc: "5.0", signals: "4.85, 5.12, 4.98" },
         ]
       }
     ]
@@ -212,14 +216,14 @@ export const DEMO_PRESETS: readonly DemoPreset[] = [
         fitMethod: "auto",
         blankSignals: "0.12, 0.15, 0.10",
         standardRows: [
-          { id: "1", conc: "0.005", signals: "0.12, 0.15, 0.14" },
-          { id: "2", conc: "0.02", signals: "0.16, 0.19, 0.18" },
-          { id: "3", conc: "0.1", signals: "0.26, 0.30, 0.28" },
-          { id: "4", conc: "0.5", signals: "0.68, 0.75, 0.72" },
-          { id: "5", conc: "2", signals: "1.78, 1.92, 1.85" },
-          { id: "6", conc: "10", signals: "3.78, 4.02, 3.90" },
-          { id: "7", conc: "50", signals: "4.78, 4.92, 4.85" },
-          { id: "8", conc: "200", signals: "4.92, 5.04, 4.98" },
+          { id: "p3-1", conc: "0.005", signals: "0.12, 0.15, 0.14" },
+          { id: "p3-2", conc: "0.02", signals: "0.16, 0.19, 0.18" },
+          { id: "p3-3", conc: "0.1", signals: "0.26, 0.30, 0.28" },
+          { id: "p3-4", conc: "0.5", signals: "0.68, 0.75, 0.72" },
+          { id: "p3-5", conc: "2", signals: "1.78, 1.92, 1.85" },
+          { id: "p3-6", conc: "10", signals: "3.78, 4.02, 3.90" },
+          { id: "p3-7", conc: "50", signals: "4.78, 4.92, 4.85" },
+          { id: "p3-8", conc: "200", signals: "4.92, 5.04, 4.98" },
         ]
       }
     ]
