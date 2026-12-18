@@ -15,20 +15,24 @@ export interface ScientificDisplayProps {
   className?: string;
   /** Whether to display a parenthetical decimal equivalent for moderate negative exponents. */
   showSubDecimal?: boolean;
+  /** Optional upper absolute threshold at or above which scientific notation is used. */
+  upperThreshold?: number;
+  /** Optional lower positive threshold below which scientific notation is used. */
+  lowerThreshold?: number;
 }
 
 const _DEFAULT_DISPLAY_PRECISION = 3;
-const _NON_EXPONENTIAL_MANTISSAS: ReadonlySet<string> = new Set(["N/A", "+∞", "-∞", "0"]);
+const _NON_FINITE_MANTISSAS: ReadonlySet<string> = new Set(["N/A", "+∞", "-∞"]);
 
 /**
- * Checks whether a formatted mantissa represents a special non-exponential token
- * (`"N/A"`, `"+∞"`, `"-∞"`, or `"0"`) that should be rendered without exponent layout.
+ * Checks whether a formatted mantissa represents a non-finite symbol
+ * (`"N/A"`, `"+∞"`, or `"-∞"`) that must render without exponent layout or unit suffix.
  *
  * @param mantissa - Mantissa string returned by `getScientificParts`.
- * @returns True if `mantissa` is a special non-exponential token.
+ * @returns True if `mantissa` is a non-finite display symbol.
  */
-function _isNonExponentialMantissa(mantissa: string): boolean {
-  return _NON_EXPONENTIAL_MANTISSAS.has(mantissa);
+function _isNonFiniteMantissa(mantissa: string): boolean {
+  return _NON_FINITE_MANTISSAS.has(mantissa);
 }
 
 /**
@@ -45,21 +49,28 @@ export const ScientificDisplay: React.FC<ScientificDisplayProps> = ({
   unit,
   className = "",
   showSubDecimal = false,
+  upperThreshold,
+  lowerThreshold,
 }: ScientificDisplayProps): React.ReactElement => {
-  const parts = getScientificParts(value, precision);
+  const parts = getScientificParts(value, precision, upperThreshold, lowerThreshold);
+  const rootClassName = className ? `scientific-num ${className}` : "scientific-num";
 
-  if (_isNonExponentialMantissa(parts.mantissa)) {
+  if (_isNonFiniteMantissa(parts.mantissa)) {
     return (
-      <span className={`scientific-num ${className}`}>
+      <span
+        className={rootClassName}
+        style={{ display: "inline-flex", alignItems: "baseline" }}
+      >
         <span className="num-mantissa">{parts.mantissa}</span>
-        {unit && <span className="num-unit" style={{ marginLeft: "4px" }}>{unit}</span>}
       </span>
     );
   }
 
+  const cleanUnit = unit?.trim() ?? "";
+
   return (
     <span
-      className={`scientific-num ${className}`}
+      className={rootClassName}
       style={{ display: "inline-flex", alignItems: "baseline" }}
     >
       <span className="num-mantissa">{parts.mantissa}</span>
@@ -89,12 +100,17 @@ export const ScientificDisplay: React.FC<ScientificDisplayProps> = ({
           </sup>
         </span>
       )}
-      {unit && (
+      {cleanUnit && (
         <span
           className="num-unit"
-          style={{ marginLeft: "6px", fontSize: "0.85em", fontWeight: 500, color: "var(--subtext0)" }}
+          style={{
+            marginLeft: "6px",
+            fontSize: "0.85em",
+            fontWeight: 500,
+            color: "var(--subtext0)",
+          }}
         >
-          {unit}
+          {cleanUnit}
         </span>
       )}
       {showSubDecimal && parts.decimalEquivalent && parts.exponent !== undefined && (
@@ -108,7 +124,7 @@ export const ScientificDisplay: React.FC<ScientificDisplayProps> = ({
             opacity: 0.8,
           }}
         >
-          ({parts.decimalEquivalent} {unit})
+          {cleanUnit ? `(${parts.decimalEquivalent} ${cleanUnit})` : `(${parts.decimalEquivalent})`}
         </span>
       )}
     </span>

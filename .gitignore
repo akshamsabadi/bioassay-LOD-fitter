@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Temporary test bundles
+.tmp_test_*.mjs
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
