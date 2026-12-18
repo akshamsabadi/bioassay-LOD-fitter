@@ -1,5 +1,5 @@
 /** Current application semantic version string. */
-export const APP_VERSION = "0.9.0";
+export const APP_VERSION = "1.0.0";
 
 /**
  * Replicate coefficient of variation (CV%) warning threshold for blank controls.
